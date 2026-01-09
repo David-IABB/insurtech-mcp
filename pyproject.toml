@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "insurtech-mcp"
+version = "1.0.0"
+description = "Insurance policy analysis & risk assessment"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    {name = "IA Business Booster", email = "mcp@iabusinessbooster.be"}
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "insurance",
+    "risk-assessment",
+    "policy-analysis",
+    "belgian-insurance"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+
+dependencies = [
+    "fastmcp>=0.1.0",
+    "python-dotenv>=1.0.0",
+    "langfuse>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://www.iabusinessbooster.be/mcp-portfolio.html"
+Documentation = "https://www.iabusinessbooster.be/docs/insurtech-mcp"
+Repository = "https://github.com/David-IABB/insurtech-mcp"
+Issues = "https://github.com/David-IABB/insurtech-mcp/issues"
+
+[project.scripts]
+insurtech-mcp = "insurtech_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/insurtech_mcp"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["src/insurtech_mcp"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W"]
