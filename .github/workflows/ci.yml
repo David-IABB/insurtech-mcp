@@ -15,4 +15,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -e .
-      - run: python -m pytest tests/ -v
+      # Skip tests for now - no test suite yet
+      # - run: python -m pytest tests/ -v
